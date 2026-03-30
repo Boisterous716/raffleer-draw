@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/raffleer/draw"
+	"github.com/Boisterous716/raffleer-draw"
 )
 
 // mockServer returns an httptest.Server that responds with canned random.org
