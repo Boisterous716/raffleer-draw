@@ -30,13 +30,12 @@ const defaultAPIURL = "https://api.random.org/json-rpc/4/invoke"
 
 // Verify calls the random.org verifySignedRandom method to confirm that a
 // previously drawn Result is authentic and unmodified. Returns nil if valid.
-// This is called automatically by Draw and DrawWithURL before returning.
 func Verify(r *Result) error {
-	return VerifyWithURL(defaultAPIURL, r)
+	return verifyWithURL(defaultAPIURL, r)
 }
 
-// VerifyWithURL is like [Verify] but uses a custom endpoint. Intended for testing.
-func VerifyWithURL(url string, r *Result) error {
+// verifyWithURL is like [Verify] but uses a custom endpoint. Intended for testing.
+func verifyWithURL(url string, r *Result) error {
 	reqBody := map[string]any{
 		"jsonrpc": "2.0",
 		"method":  "verifySignedRandom",
@@ -112,12 +111,12 @@ type Result struct {
 // random.org. Publish Result.Random and Result.Signature so participants can
 // verify the draw independently at https://random.org/verify.
 func Draw(apiKey string, totalSpots int, winnerCount int) (*Result, error) {
-	return DrawWithURL(defaultAPIURL, apiKey, totalSpots, winnerCount)
+	return drawWithURL(defaultAPIURL, apiKey, totalSpots, winnerCount)
 }
 
-// DrawWithURL is like [Draw] but sends the request to the given url instead
+// drawWithURL is like [Draw] but sends the request to the given url instead
 // of the default random.org endpoint. Intended for testing.
-func DrawWithURL(url, apiKey string, totalSpots int, winnerCount int) (*Result, error) {
+func drawWithURL(url, apiKey string, totalSpots int, winnerCount int) (*Result, error) {
 	if totalSpots <= 0 {
 		return nil, errors.New("draw: totalSpots must be greater than zero")
 	}
